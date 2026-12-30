@@ -1550,6 +1550,76 @@
     .svc-step-body { padding: 0 16px 16px 16px; }
   }
 
+
+  /* ---- My Activities (#activities) ---- */
+  .act-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .act-tab {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .act-tab:hover { color: var(--navy); border-color: var(--brass); }
+  .act-tab.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+  .act-panel { display: none; }
+  .act-panel.active { display: block; }
+  .act-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+  }
+  .act-card-title {
+    margin: 0 0 6px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .act-card-desc {
+    margin: 0 0 18px;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .act-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .act-item {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    background: var(--ivory);
+  }
+  .act-item-date { font-size: 0.78rem; color: var(--brass); font-weight: 700; margin-bottom: 6px; }
+  .act-item-title { display: block; font-size: 0.96rem; font-weight: 800; color: var(--navy); text-decoration: none; margin-bottom: 6px; }
+  .act-item-sum { margin: 0; font-size: 0.87rem; color: var(--ink); line-height: 1.55; }
+  .act-empty {
+    border: 1px dashed rgba(15, 34, 58, 0.22);
+    border-radius: 10px;
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.92rem;
+    background: rgba(15, 34, 58, 0.015);
+  }
+
 </style>
 </head>
 <body>
@@ -1583,6 +1653,7 @@
         </div>
       </div>
       <a href="#today-market">오늘 시장</a>
+      <a href="#activities">나의 활동</a>
       <a class="nav-cta" href="#contact">상담 신청</a>
     </nav>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
@@ -1605,6 +1676,7 @@
       </div>
     </div>
     <a href="#today-market">오늘 시장</a>
+    <a href="#activities">나의 활동</a>
     <a class="mn-cta" href="#contact">상담 신청</a>
   </div>
 </header>
@@ -2265,6 +2337,64 @@
   </div>
 </section>
 
+
+<section class="block alt" id="activities">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-rule"></div>
+      <h2 class="sec-title">나의 활동</h2>
+      <p class="sec-sub">직접 쓴 칼럼과 에세이, 스크랩한 뉴스, 카카오톡 단상, 브리핑 영상을 날짜순으로 기록해 둡니다.</p>
+    </div>
+
+    <div class="act-tabs" role="tablist" aria-label="나의 활동 분류">
+      <button class="act-tab active" type="button" role="tab" aria-selected="true" data-act="writings">내가 쓴 글</button>
+      <button class="act-tab" type="button" role="tab" aria-selected="false" data-act="news">뉴스 · 기사</button>
+      <button class="act-tab" type="button" role="tab" aria-selected="false" data-act="notes">카톡 · 단상</button>
+      <button class="act-tab" type="button" role="tab" aria-selected="false" data-act="videos">동영상</button>
+    </div>
+
+    <div class="act-panel active" id="act-writings" role="tabpanel">
+      <div class="act-card">
+        <h3 class="act-card-title">내가 쓴 글</h3>
+        <p class="act-card-desc">직접 집필한 칼럼, 시장 에세이, 기고문을 모아 둡니다.</p>
+        <div class="act-list" data-act-src="/activity/writings/items.json">
+          <div class="act-empty">첫 번째 글을 준비 중입니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="act-panel" id="act-news" role="tabpanel">
+      <div class="act-card">
+        <h3 class="act-card-title">뉴스 · 기사</h3>
+        <p class="act-card-desc">인터뷰, 언론 보도, 눈여겨본 경제·시장 기사를 저장합니다.</p>
+        <div class="act-list" data-act-src="/activity/news/items.json">
+          <div class="act-empty">저장된 뉴스 · 기사가 아직 없습니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="act-panel" id="act-notes" role="tabpanel">
+      <div class="act-card">
+        <h3 class="act-card-title">카톡 · 단상</h3>
+        <p class="act-card-desc">카카오톡으로 나눈 짧은 시장 메모와 일상의 단상을 기록합니다.</p>
+        <div class="act-list" data-act-src="/activity/notes/items.json">
+          <div class="act-empty">저장된 카톡 · 단상이 아직 없습니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="act-panel" id="act-videos" role="tabpanel">
+      <div class="act-card">
+        <h3 class="act-card-title">동영상</h3>
+        <p class="act-card-desc">미국 증시 브리핑 영상과 유튜브 콘텐츠를 차례대로 올립니다.</p>
+        <div class="act-list" data-act-src="/activity/videos/items.json">
+          <div class="act-empty">첫 번째 영상이 올라올 예정입니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">컨설팅법인 주식회사 오코글로벌 (OHCO GLOBAL)</div>
@@ -2477,6 +2607,60 @@
         pn.classList.toggle('active', pn.id === 'svc-sub-' + key);
       });
     });
+  });
+
+  // ---- My Activities (#activities) tabs & dynamic JSON loader ----
+  document.querySelectorAll('.act-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.act;
+      document.querySelectorAll('.act-tab').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.act-panel').forEach((pn) => {
+        pn.classList.toggle('active', pn.id === 'act-' + key);
+      });
+    });
+  });
+  document.querySelectorAll('[data-act-src]').forEach((box) => {
+    const src = box.dataset.actSrc;
+    fetch(src).then((r) => (r.ok ? r.json() : null)).then((data) => {
+      const items = data && Array.isArray(data.items) ? data.items : [];
+      if (!items.length) return;
+      const grid = document.createElement('div');
+      grid.className = 'act-grid';
+      items.forEach((it) => {
+        const card = document.createElement('div');
+        card.className = 'act-item';
+        if (it.date) {
+          const dt = document.createElement('div');
+          dt.className = 'act-item-date';
+          dt.textContent = it.date;
+          card.appendChild(dt);
+        }
+        const title = document.createElement(it.url ? 'a' : 'div');
+        title.className = 'act-item-title';
+        title.textContent = it.title || '제목 없음';
+        if (it.url) {
+          title.href = it.url;
+          if (/^https?:/.test(it.url)) {
+            title.target = '_blank';
+            title.rel = 'noopener';
+          }
+        }
+        card.appendChild(title);
+        if (it.summary) {
+          const p = document.createElement('p');
+          p.className = 'act-item-sum';
+          p.textContent = it.summary;
+          card.appendChild(p);
+        }
+        grid.appendChild(card);
+      });
+      box.innerHTML = '';
+      box.appendChild(grid);
+    }).catch(() => {});
   });
 </script>
 
