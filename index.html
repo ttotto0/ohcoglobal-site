@@ -1181,6 +1181,31 @@
     .nav-toggle, .mobile-nav { display: none !important; }
   }
 
+  /* Members — CEO mockup layout refinement */
+  .ceo-photo-wrap .ceo-caption {
+    margin: 0 0 12px;
+    padding: 8px 14px;
+    background: #f6f2e9;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .ceo-photo-bio {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .ceo-detail-panel {
+    background: #f7f4ec;
+    border: 1px solid rgba(184, 146, 74, 0.25);
+    border-radius: 12px;
+    padding: 26px 28px;
+  }
+  .ceo-detail-panel .ceo-quote {
+    margin-top: 0;
+  }
+
   /* Members — partners sub-heading & 2-card grid */
   .members-subhead {
     display: flex;
@@ -1733,16 +1758,19 @@
 
     <div class="ceo-layout">
       <div class="ceo-photo-wrap">
-        <div class="ceo-photo-frame">
-          <img src="portrait.jpg" alt="전유문 대표이사">
-        </div>
         <div class="ceo-caption">
           <div class="ceo-name">전유문</div>
           <div class="ceo-role">대표이사 · CEO</div>
         </div>
+        <div class="ceo-photo-frame">
+          <img src="portrait.jpg" alt="전유문 대표이사">
+        </div>
+        <p class="ceo-photo-bio">
+          KB국민은행 행원에서 시작하여 자금부, 증권운용부, PB사업부장을 거쳐 채권시장협의회 회장, 법인 대표까지 한우물 40년을 걸어왔습니다.
+        </p>
       </div>
 
-      <div>
+      <div class="ceo-detail-panel">
         <p class="ceo-quote">
           “금융은 숫자가 아니라 사람과 기업의 내일을 지키는 일입니다.
           화려한 말보다 정확한 판단으로, 조용하지만 든든한 동반자가 되겠습니다.”
