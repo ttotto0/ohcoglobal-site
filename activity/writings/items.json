@@ -1,5 +1,72 @@
 {
   "category": "writings",
   "label": "내가 쓴 글",
-  "items": []
+  "items": [
+    {
+      "date": "2025-12-30",
+      "title": "[현명한 주식 투자] ⑦ 해외 주식 투자는 선택이 아닌 필수다",
+      "summary": "한스경제 칼럼 · 세계 주식시장에서 한국 비중은 2% 미만. 글로벌 ETF·해외 자산 분산 투자의 필요성을 짚습니다.",
+      "url": "https://www.hansbiz.co.kr/news/articleView.html?idxno=799054"
+    },
+    {
+      "date": "2025-12-26",
+      "title": "[현명한 주식 투자] ⑥ 적립식 투자는 성공의 비결",
+      "summary": "한스경제 칼럼 · 시장 등락에 흔들리지 않는 장기 지수 ETF 자동 적립식 투자의 힘.",
+      "url": "https://www.hansbiz.co.kr/news/articleView.html?idxno=799039"
+    },
+    {
+      "date": "2025-12-23",
+      "title": "[현명한 주식 투자] ⑤ 손절매(Loss-Cut)의 중요성",
+      "summary": "한스경제 칼럼 · 행동경제학 전망이론으로 본 손절매의 어려움과 종목 등급별 손절 원칙.",
+      "url": "https://www.hansbiz.co.kr/news/articleView.html?idxno=799036"
+    },
+    {
+      "date": "2025-12-19",
+      "title": "[현명한 주식 투자] ④ 언제 사고 언제 팔아야 하나?",
+      "summary": "한스경제 칼럼 · 월봉·주봉·일봉 추세와 심리도를 활용한 매수·매도 타이밍 원칙.",
+      "url": "https://www.hansbiz.co.kr/news/articleView.html?idxno=799023"
+    },
+    {
+      "date": "2025-12-16",
+      "title": "[현명한 주식 투자] ③ 종목 어떻게 선정하나?",
+      "summary": "한스경제 칼럼 · 시장·업종 대세 파악부터 공시·재무 분석까지 3단계 종목 선정법.",
+      "url": "https://www.hansbiz.co.kr/news/articleView.html?idxno=798997"
+    },
+    {
+      "date": "2025-12-12",
+      "title": "[현명한 주식 투자] ② 주식투자에 실패(성공)하는 방법",
+      "summary": "한스경제 칼럼 · 단기 투기, 소문 매매, 조기 익절과 손실 방치라는 개인투자자의 3대 실패 패턴.",
+      "url": "https://www.hansbiz.co.kr/news/articleView.html?idxno=798933"
+    },
+    {
+      "date": "2025-12-09",
+      "title": "[현명한 주식 투자] ① 주식투자 왜 해야 하나?",
+      "summary": "한스경제 칼럼 · 10년 장기 복리 비교로 본 적금과 S&P500·나스닥 ETF 투자의 차이.",
+      "url": "https://www.hansbiz.co.kr/news/articleView.html?idxno=798906"
+    },
+    {
+      "date": "2025-11-24",
+      "title": "[솔깃한 유혹] ⑨ 캄보디아 취업의 덫",
+      "summary": "한스경제 칼럼 · 능력 대비 과도한 고액 연봉을 미끼로 한 해외 취업 사기 경고.",
+      "url": "https://www.hansbiz.co.kr/news/articleView.html?idxno=790138"
+    },
+    {
+      "date": "2025-11-07",
+      "title": "[솔깃한 유혹] ③ 탐욕이 빚은 허망한 투자: '포크레인'의 그림자",
+      "summary": "한스경제 칼럼 · 검증되지 않은 초고수익 제안과 탐욕이 부른 금융 사기 사례.",
+      "url": "https://www.hansbiz.co.kr/news/articleView.html?idxno=789052"
+    },
+    {
+      "date": "2008-01-08",
+      "title": "[DT발언대] 개인들의 자산투자 정석",
+      "summary": "디지털타임스 기고 · 국민은행 PB사업부장 시절 정리한 개인 자산투자의 7가지 원칙.",
+      "url": "https://www.dt.co.kr/article/10383973"
+    },
+    {
+      "date": "2006-10-10",
+      "title": "저서 《금융지식이 미래의 부를 결정한다》",
+      "summary": "원앤원북스 · 성공 투자를 위해 꼭 알아야 할 핵심 금융지식 91가지 (리디 저자·도서 페이지).",
+      "url": "https://ridibooks.com/author/14688"
+    }
+  ]
 }
