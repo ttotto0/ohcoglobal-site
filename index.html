@@ -1399,6 +1399,157 @@
       grid-template-columns: 1fr;
     }
   }
+
+  /* ---- 3-step interactive services drill-down ---- */
+  .svc-seg {
+    display: inline-flex;
+    gap: 8px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(15, 34, 58, 0.04);
+  }
+  .svc-seg-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .svc-seg-btn:hover { color: var(--navy); }
+  .svc-seg-btn.active {
+    background: var(--navy);
+    color: var(--white);
+    box-shadow: 0 3px 10px rgba(15, 34, 58, 0.18);
+  }
+  .svc-track { display: none; }
+  .svc-track.active { display: block; }
+  .svc-step-list {
+    display: grid;
+    gap: 12px;
+  }
+  .svc-step-item {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .svc-step-item.open {
+    border-color: var(--brass);
+    box-shadow: 0 8px 24px rgba(15, 34, 58, 0.06);
+  }
+  .svc-step-trigger {
+    width: 100%;
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .svc-step-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .svc-step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(184, 146, 74, 0.14);
+    color: var(--brass);
+    font-size: 0.78rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .svc-step-item.open .svc-step-num {
+    background: var(--brass);
+    color: var(--white);
+  }
+  .svc-step-title {
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .svc-step-arrow {
+    font-size: 0.85rem;
+    color: var(--brass);
+    font-weight: 800;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .svc-step-item.open .svc-step-arrow { transform: rotate(180deg); }
+  .svc-step-body {
+    display: none;
+    padding: 0 22px 20px 66px;
+    border-top: 1px solid rgba(15, 34, 58, 0.06);
+  }
+  .svc-step-item.open .svc-step-body { display: block; padding-top: 16px; }
+  .svc-step-ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink);
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+  .svc-step-ul li + li { margin-top: 6px; }
+  .svc-subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .svc-subtab {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--ivory);
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .svc-subtab:hover { border-color: var(--brass); }
+  .svc-subtab.active {
+    background: var(--brass);
+    border-color: var(--brass);
+    color: var(--white);
+  }
+  .svc-subpanel {
+    display: none;
+    background: rgba(15, 34, 58, 0.025);
+    border: 1px solid rgba(15, 34, 58, 0.08);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .svc-subpanel.active { display: block; }
+  @media (max-width: 640px) {
+    .svc-seg { display: flex; width: 100%; }
+    .svc-seg-btn { flex: 1; padding: 10px 12px; font-size: 0.9rem; }
+    .svc-step-trigger { padding: 15px 16px; }
+    .svc-step-body { padding: 0 16px 16px 16px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1605,134 +1756,148 @@
     <div class="sec-head">
       <div class="sec-rule"></div>
       <h2 class="sec-title">핵심 자문 영역</h2>
-      <p class="sec-sub">각 항목을 누르시면 구체적인 자문 범위를 확인하실 수 있습니다. 모든 상담은 철저한 비밀 유지를 원칙으로 진행됩니다.</p>
+      <p class="sec-sub">먼저 개인 · 기업을 고르시고, 각 항목을 누르시면 필요한 자문 내용만 단계별로 펼쳐 보실 수 있습니다.</p>
     </div>
 
-    <div class="svc-group-head">
-      <h3 class="svc-group-title">개인 자산 · 투자 자문</h3>
-      <span class="svc-group-en">Private Wealth &amp; Markets</span>
-    </div>
-    <div class="services-grid">
-      <article class="svc-card open">
-        <button class="svc-btn" type="button" aria-expanded="true">
-          <span class="svc-num">01</span>
-          <div class="svc-head-text">
-            <h3 class="svc-title">주식 · 채권 · 금리선물 투자</h3>
-            <p class="svc-short">거시금리 흐름을 읽는 자산배분과 채권·파생 구조 자문</p>
-          </div>
-          <svg class="svc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="svc-body">
-          <ul class="svc-list">
-            <li>거시경제·금리 사이클에 맞춘 주식·채권 비중 설계</li>
-            <li>국채·회사채·금융채 듀레이션 및 만기 구조 점검</li>
-            <li>금리선물 등 금리파생의 구조 이해와 위험 관리 자문</li>
-            <li>개인·법인 보유 금융자산 포트폴리오 진단</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="svc-card">
-        <button class="svc-btn" type="button" aria-expanded="false">
-          <span class="svc-num">02</span>
-          <div class="svc-head-text">
-            <h3 class="svc-title">해외투자 · 외환 · 환헤지</h3>
-            <p class="svc-short">달러·외화 자산 배분과 환율 변동성 방어 전략</p>
-          </div>
-          <svg class="svc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="svc-body">
-          <ul class="svc-list">
-            <li>해외 채권·ETF·외화 자산 분산 투자 구조 검토</li>
-            <li>수출입 기업 및 개인의 환노출 규모 진단</li>
-            <li>선물환·통화 헤지 개념 및 실행 시점 판단 기준 안내</li>
-            <li>환율 급등락 시 대응 시나리오 및 자금 일정 점검</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="svc-card">
-        <button class="svc-btn" type="button" aria-expanded="false">
-          <span class="svc-num">03</span>
-          <div class="svc-head-text">
-            <h3 class="svc-title">개인 은퇴설계 · 노후자금 운용</h3>
-            <p class="svc-short">은퇴 이후의 안정적 월 현금흐름과 자산 보전 설계</p>
-          </div>
-          <svg class="svc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="svc-body">
-          <ul class="svc-list">
-            <li>은퇴 시점·생활비 목표 기반 평생 현금흐름 로드맵</li>
-            <li>연금·예금·채권·배당 혼합 포트폴리오 및 인출 전략</li>
-            <li>물가상승(인플레이션) 방어와 원금 변동성 최소화 관리</li>
-            <li>고령기 자산 보호 및 증여·승계 기초 재무 방향 정리</li>
-          </ul>
-        </div>
-      </article>
+    <div class="svc-seg" role="tablist" aria-label="자문 구분 선택">
+      <button class="svc-seg-btn active" type="button" role="tab" aria-selected="true" data-svc-track="personal">개인 자문</button>
+      <button class="svc-seg-btn" type="button" role="tab" aria-selected="false" data-svc-track="corporate">기업 자문</button>
     </div>
 
-    <div class="svc-group-head">
-      <h3 class="svc-group-title">기업 경영 · 자금 · 전문 자문</h3>
-      <span class="svc-group-en">Corporate Strategy &amp; Advisory</span>
+    <!-- 1. 개인 자문 -->
+    <div class="svc-track active" id="svc-track-personal" role="tabpanel">
+      <div class="svc-step-list">
+        <div class="svc-step-item">
+          <button class="svc-step-trigger" type="button" aria-expanded="false">
+            <span class="svc-step-left">
+              <span class="svc-step-num">01</span>
+              <span class="svc-step-title">투자현황 진단</span>
+            </span>
+            <span class="svc-step-arrow">▾</span>
+          </button>
+          <div class="svc-step-body">
+            <ul class="svc-step-ul">
+              <li>현재 보유 중인 부동산, 주식, 채권 등 상황 분석</li>
+              <li>연령, 정기적 소득 등을 감안한 Cash Flow 분석</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="svc-step-item">
+          <button class="svc-step-trigger" type="button" aria-expanded="false">
+            <span class="svc-step-left">
+              <span class="svc-step-num">02</span>
+              <span class="svc-step-title">효율적 포트폴리오 제시</span>
+            </span>
+            <span class="svc-step-arrow">▾</span>
+          </button>
+          <div class="svc-step-body">
+            <div class="svc-subtabs" role="tablist" aria-label="효율적 포트폴리오 세부 자산군">
+              <button class="svc-subtab active" type="button" role="tab" aria-selected="true" data-svc-sub="stocks">주식</button>
+              <button class="svc-subtab" type="button" role="tab" aria-selected="false" data-svc-sub="bonds">채권</button>
+              <button class="svc-subtab" type="button" role="tab" aria-selected="false" data-svc-sub="realestate">부동산</button>
+              <button class="svc-subtab" type="button" role="tab" aria-selected="false" data-svc-sub="crypto">가상자산</button>
+            </div>
+            <div class="svc-subpanel active" id="svc-sub-stocks" role="tabpanel">
+              <ul class="svc-step-ul">
+                <li>시황을 감안한 글로벌 시장(한국시장 포함)에서의 종목 선정 및 비중 구성</li>
+                <li>주기적 종목 교체</li>
+              </ul>
+            </div>
+            <div class="svc-subpanel" id="svc-sub-bonds" role="tabpanel">
+              <ul class="svc-step-ul">
+                <li>세금 및 의료보험료 등을 감안한 미국, 브라질, 한국 국채 및 회사채 투자</li>
+                <li>환율 및 Cash Flow 창출에 Focusing</li>
+              </ul>
+            </div>
+            <div class="svc-subpanel" id="svc-sub-realestate" role="tabpanel">
+              <ul class="svc-step-ul">
+                <li>미래가치와 삶의 가치 간 조화를 통한 재조정</li>
+                <li>과다한 부동산 보유 비중 조정 및 대안 제시</li>
+              </ul>
+            </div>
+            <div class="svc-subpanel" id="svc-sub-crypto" role="tabpanel">
+              <ul class="svc-step-ul">
+                <li>세계 각국의 재정확장 정책으로 인한 화폐가치 하락에 대한 대안 제시</li>
+                <li>금리 동향 및 비트코인 반감기에 영향을 받는 가상자산 가격 변동에 대처</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="svc-step-item">
+          <button class="svc-step-trigger" type="button" aria-expanded="false">
+            <span class="svc-step-left">
+              <span class="svc-step-num">03</span>
+              <span class="svc-step-title">매일 글로벌 시장상황 요약</span>
+            </span>
+            <span class="svc-step-arrow">▾</span>
+          </button>
+          <div class="svc-step-body">
+            <ul class="svc-step-ul">
+              <li>이메일, 카톡 등으로 송부</li>
+              <li>시장이 급변하면 흔들리기 쉬운 개인에게 객관적이고 냉정한 판단 기준 제시</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="svc-step-item">
+          <button class="svc-step-trigger" type="button" aria-expanded="false">
+            <span class="svc-step-left">
+              <span class="svc-step-num">04</span>
+              <span class="svc-step-title">종합상담</span>
+            </span>
+            <span class="svc-step-arrow">▾</span>
+          </button>
+          <div class="svc-step-body">
+            <ul class="svc-step-ul">
+              <li>상속, 증여 문제 관련 종합적인 판단 기준 제시</li>
+              <li>전문 영역은 다양한 Network로 연결되어 있는 변호사 · 회계사 · 세무사 소개</li>
+              <li>기타 생활 관련 상담</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="services-grid">
-      <article class="svc-card open">
-        <button class="svc-btn" type="button" aria-expanded="true">
-          <span class="svc-num">04</span>
-          <div class="svc-head-text">
-            <h3 class="svc-title">창업 · 기업 성장전략</h3>
-            <p class="svc-short">예비창업부터 중장기 발전방향·성장 로드맵 수립</p>
-          </div>
-          <svg class="svc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="svc-body">
-          <ul class="svc-list">
-            <li>창업 컨설팅: 사업성 검토, 초기 사업계획서 및 실행 로드맵</li>
-            <li>기업 발전방향: 중장기 비전, 수익모델 고도화, 경쟁력 진단</li>
-            <li>성장전략: 신사업·투자·사업 확장 의사결정 타당성 분석</li>
-            <li>기업컨설팅 100여 회 수행 경험 기반 경영 실무 자문</li>
-          </ul>
-        </div>
-      </article>
 
-      <article class="svc-card">
-        <button class="svc-btn" type="button" aria-expanded="false">
-          <span class="svc-num">05</span>
-          <div class="svc-head-text">
-            <h3 class="svc-title">은행 대출 · 자본조달 · 기업회생</h3>
-            <p class="svc-short">여수신 최적화, 외부 자본조달 및 위기 기업 정상화</p>
+    <!-- 2. 기업 자문 -->
+    <div class="svc-track" id="svc-track-corporate" role="tabpanel">
+      <div class="svc-step-list">
+        <div class="svc-step-item">
+          <button class="svc-step-trigger" type="button" aria-expanded="false">
+            <span class="svc-step-left">
+              <span class="svc-step-num">01</span>
+              <span class="svc-step-title">현황분석</span>
+            </span>
+            <span class="svc-step-arrow">▾</span>
+          </button>
+          <div class="svc-step-body">
+            <ul class="svc-step-ul">
+              <li>재무 상황, 성장 전략 등을 종합적으로 분석</li>
+              <li>환율 위험 파악</li>
+              <li>핵심 역량 구체화, 명확화 및 경쟁력 분석</li>
+            </ul>
           </div>
-          <svg class="svc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="svc-body">
-          <ul class="svc-list">
-            <li>은행 대출·예금: 한도·금리·담보 조건 검토, 연장·대환 전략</li>
-            <li>자본조달: 정책자금·회사채·유상증자·투자유치 구조 설계</li>
-            <li>금융기관 협의용 사업계획서·재무자료 준비 방향 자문</li>
-            <li>기업회생: 재무구조 개선 및 유동성 정상화(기업회생관리사)</li>
-          </ul>
         </div>
-      </article>
 
-      <article class="svc-card">
-        <button class="svc-btn" type="button" aria-expanded="false">
-          <span class="svc-num">06</span>
-          <div class="svc-head-text">
-            <h3 class="svc-title">부동산 투자 · 법률/세무 연계</h3>
-            <p class="svc-short">실물자산 자금 분석과 법률·세무 전문가 협업 연계</p>
+        <div class="svc-step-item">
+          <button class="svc-step-trigger" type="button" aria-expanded="false">
+            <span class="svc-step-left">
+              <span class="svc-step-num">02</span>
+              <span class="svc-step-title">대응전략</span>
+            </span>
+            <span class="svc-step-arrow">▾</span>
+          </button>
+          <div class="svc-step-body">
+            <ul class="svc-step-ul">
+              <li>핵심 성장 전략 구체화</li>
+              <li>자산·부채의 구조조정으로 효율적 재무 포트폴리오 제시</li>
+              <li>자본조달 방법을 제시하고 조달 지원</li>
+              <li>환율 위험 헷지 방안 제시</li>
+            </ul>
           </div>
-          <svg class="svc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="svc-body">
-          <ul class="svc-list">
-            <li>수익형 부동산·상가·오피스 매입·매각 및 레버리지 분석(공인중개사)</li>
-            <li>법률·세무 애로사항의 사실관계 및 금융·재무 쟁점 사전 정리</li>
-            <li>투자·양도·증여·기업 거래 시 세무 검토 포인트 체크</li>
-            <li>사안에 맞는 검증된 변호사·세무사·회계사 협업 연계</li>
-          </ul>
-          <p class="svc-note">※ 법률 사건의 대리 및 세무 신고·대리는 관련 법령에 따라 해당 전문 자격사(변호사·세무사 등)와의 협업을 통해 진행됩니다.</p>
         </div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
@@ -2267,6 +2432,51 @@
       submitBtn.disabled = false;
       submitBtn.textContent = origText;
     }
+  });
+
+  // ---- 3-step interactive services drill-down ----
+  document.querySelectorAll('.svc-seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.svcTrack;
+      document.querySelectorAll('.svc-seg-btn').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.svc-track').forEach((tr) => {
+        tr.classList.toggle('active', tr.id === 'svc-track-' + target);
+      });
+    });
+  });
+  document.querySelectorAll('.svc-step-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.svc-step-item');
+      const list = trigger.closest('.svc-step-list');
+      const willOpen = !item.classList.contains('open');
+      list.querySelectorAll('.svc-step-item').forEach((it) => {
+        it.classList.remove('open');
+        const tr = it.querySelector('.svc-step-trigger');
+        if (tr) tr.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+  document.querySelectorAll('.svc-subtab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.svcSub;
+      const body = tab.closest('.svc-step-body');
+      body.querySelectorAll('.svc-subtab').forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      body.querySelectorAll('.svc-subpanel').forEach((pn) => {
+        pn.classList.toggle('active', pn.id === 'svc-sub-' + key);
+      });
+    });
   });
 </script>
 
