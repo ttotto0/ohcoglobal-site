@@ -1205,6 +1205,25 @@
   .ceo-detail-panel .ceo-quote {
     margin-top: 0;
   }
+  .partner-photo-empty {
+    aspect-ratio: 4 / 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #eef1f5;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .partner-layout {
+    margin-top: 34px;
+  }
+  .career-empty {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
 
   /* Members — partners sub-heading & 2-card grid */
   .members-subhead {
@@ -1815,37 +1834,73 @@
       <span class="members-suben">Partners</span>
     </div>
 
-    <div class="members-grid members-grid-2">
-      <div class="member-card">
-        <div class="member-top">
-          <div class="member-avatar-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="12" cy="8" r="4"/>
-              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-            </svg>
-          </div>
-          <div>
-            <h3 class="member-name">박흥준</h3>
-            <div class="member-role">파트너 · Partner</div>
-          </div>
+    <div class="ceo-layout partner-layout">
+      <div class="ceo-photo-wrap">
+        <div class="ceo-caption">
+          <div class="ceo-name">박흥준</div>
+          <div class="ceo-role">파트너 · Partner</div>
         </div>
-        <p class="member-desc">㈜오코글로벌 파트너. 이력 및 사진 추후 등록 예정.</p>
+        <div class="ceo-photo-frame partner-photo-empty">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          <span>사진 추후 등록 예정</span>
+        </div>
+        <p class="ceo-photo-bio">㈜오코글로벌 파트너 · 소개 문구 추후 등록 예정</p>
       </div>
 
-      <div class="member-card">
-        <div class="member-top">
-          <div class="member-avatar-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="12" cy="8" r="4"/>
-              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-            </svg>
+      <div class="ceo-detail-panel">
+        <p class="ceo-quote">“인사말 및 소개 문구 추후 등록 예정”</p>
+        <div class="career-grid">
+          <div class="career-col">
+            <h3>주요 경력</h3>
+            <ul class="career-list">
+              <li class="career-empty">주요 경력 추후 등록 예정</li>
+            </ul>
           </div>
-          <div>
-            <h3 class="member-name">김교란</h3>
-            <div class="member-role">파트너 · Partner</div>
+          <div class="career-col">
+            <h3>학력 · 자격 · 저술</h3>
+            <ul class="career-list">
+              <li class="career-empty">학력 · 자격 · 저술 추후 등록 예정</li>
+            </ul>
           </div>
         </div>
-        <p class="member-desc">㈜오코글로벌 파트너. 이력 및 사진 추후 등록 예정.</p>
+      </div>
+    </div>
+
+    <div class="ceo-layout partner-layout">
+      <div class="ceo-photo-wrap">
+        <div class="ceo-caption">
+          <div class="ceo-name">김교란</div>
+          <div class="ceo-role">파트너 · Partner</div>
+        </div>
+        <div class="ceo-photo-frame partner-photo-empty">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          <span>사진 추후 등록 예정</span>
+        </div>
+        <p class="ceo-photo-bio">㈜오코글로벌 파트너 · 소개 문구 추후 등록 예정</p>
+      </div>
+
+      <div class="ceo-detail-panel">
+        <p class="ceo-quote">“인사말 및 소개 문구 추후 등록 예정”</p>
+        <div class="career-grid">
+          <div class="career-col">
+            <h3>주요 경력</h3>
+            <ul class="career-list">
+              <li class="career-empty">주요 경력 추후 등록 예정</li>
+            </ul>
+          </div>
+          <div class="career-col">
+            <h3>학력 · 자격 · 저술</h3>
+            <ul class="career-list">
+              <li class="career-empty">학력 · 자격 · 저술 추후 등록 예정</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </div>
