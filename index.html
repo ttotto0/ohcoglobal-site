@@ -2162,9 +2162,12 @@
       </div>
 
       <div>
-        <form class="inquiry-form" id="inquiryForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-          <input type="hidden" name="form-name" value="contact">
-          <p style="display:none;"><label>Don't fill this out: <input name="bot-field"></label></p>
+        <form class="inquiry-form" id="inquiryForm" name="contact" method="POST" action="https://formsubmit.co/oxen7744@gmail.com" novalidate>
+          <input type="hidden" name="_cc" value="gentlemun@naver.com">
+          <input type="hidden" name="_subject" value="[오코글로벌 홈페이지] 새 상담 신청">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <p style="display:none;"><label>Don't fill this out: <input name="_honey"></label></p>
           <div class="field">
             <label for="inqName">성함 또는 회사명 *</label>
             <input id="inqName" name="name" type="text" placeholder="예: 홍길동 / ㈜한국상사" required>
@@ -2604,7 +2607,7 @@
     });
   });
 
-  // Netlify Forms real submission handler
+  // FormSubmit (free, GitHub Pages compatible) real submission handler
   const form = document.getElementById('inquiryForm');
   const errEl = document.getElementById('formError');
   const doneEl = document.getElementById('formDone');
@@ -2631,12 +2634,14 @@
 
     try {
       const formData = new FormData(form);
-      const res = await fetch('/', {
+      const res = await fetch('https://formsubmit.co/ajax/oxen7744@gmail.com', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData).toString(),
+        headers: { 'Accept': 'application/json' },
+        body: formData,
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json().catch(() => ({}));
+      if (json && json.success === 'false') throw new Error('FormSubmit rejected');
       form.reset();
       doneEl.textContent = '상담 신청이 ㈜오코글로벌로 정상 접수되었습니다. 확인 후 빠른 시일 내에 회신드리겠습니다.';
       doneEl.style.display = 'block';
