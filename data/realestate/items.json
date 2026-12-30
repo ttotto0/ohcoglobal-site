@@ -1,0 +1,12 @@
+{
+  "schema": "ohcoglobal-data-warehouse/1",
+  "category": "realestate",
+  "category_ko": "부동산",
+  "title_ko": "부동산 자료실",
+  "base_url": "https://ohcoglobal.com",
+  "archive_url": "/data/realestate/",
+  "sort": "date desc (newest first)",
+  "updated": "2026-12-30",
+  "note": "부동산 관련 분석 자료를 날짜순으로 등록한다. 원문 파일은 data/realestate/files/에 두고, 새 항목은 items[0]에 추가한다. 절차는 data/README.md 참고.",
+  "items": []
+}

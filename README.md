@@ -15,7 +15,13 @@ Netlify(`vocal-klepon-8a60d5.netlify.app`)에 연결되어 `main` 브랜치에 �
 | `markets/` | 「지난 리포트 보관함」 — 미국 증시 마감 리포트 날짜별 아카이브 |
 | `markets/reports.json` | 아카이브 목록 매니페스트 (매일 리포트 추가용) |
 | `markets/assets/` | 날짜별 리포트 PNG·DOCX 및 차트 이미지 |
+| `data/` | 「시장 현황」 5개 자료실 — `data/bonds/`, `data/stocks/`, `data/fx/`, `data/realestate/`, `data/crypto/` (각 `index.html` · `items.json` · `files/`) |
+| `data/README.md` | 자료실 `items.json` 스키마 및 새 자료 등록 절차 |
 
 ## 새 날짜 리포트 추가
 
 `markets/README.md`의 절차를 따릅니다.
+
+## 시장별 자료실에 새 자료 추가
+
+`data/README.md`의 절차를 따릅니다. (파일은 `data/{cat}/files/`, 목록은 `data/{cat}/items.json`의 `items[0]`에 추가 → 홈페이지 「시장 현황」 탭과 자료실 페이지에 자동 반영)

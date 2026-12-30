@@ -1,0 +1,75 @@
+{
+  "schema": "ohcoglobal-data-warehouse/1",
+  "category": "stocks",
+  "category_ko": "주식 시장",
+  "title_ko": "주식 시장 자료실",
+  "base_url": "https://ohcoglobal.com",
+  "archive_url": "/data/stocks/",
+  "sort": "date desc (newest first)",
+  "updated": "2026-12-30",
+  "note": "주식 시장 관련 분석 자료를 날짜순으로 등록한다. 원문 파일은 data/stocks/files/에 두고, 새 항목은 items[0]에 추가한다. 절차는 data/README.md 참고.",
+  "items": [
+    {
+      "date": "2026-12-29",
+      "weekday_ko": "화",
+      "title": "미국 증시 마감 데일리 브리핑 — 금리 5.06% 돌파·반도체 급락, 나스닥 이틀째 하락",
+      "summary": "미 10년물 국채금리 5.06% 돌파와 대중 메모리 경쟁·수출통제 우려로 반도체(SOX -1.94%)·나스닥(-0.61%) 이틀째 하락, 에너지·보안주 선방",
+      "page": "/markets/2026-12-29.html",
+      "files": [
+        {
+          "label": "한글 워드 ↓",
+          "href": "/markets/assets/us_market_2026-12-29_ko.docx"
+        },
+        {
+          "label": "영문 워드 ↓",
+          "href": "/markets/assets/us_market_2026-12-29_en.docx"
+        },
+        {
+          "label": "미리보기",
+          "href": "/markets/assets/us_market_2026-12-29_ko_preview.png"
+        },
+        {
+          "label": "나스닥 4종 차트",
+          "href": "/markets/assets/nasdaq_4charts_2026-12-29_ko.png"
+        }
+      ],
+      "tags": [
+        "미국증시",
+        "나스닥",
+        "S&P500",
+        "필라델피아반도체"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "weekday_ko": "월",
+      "title": "미국 증시 마감 데일리 브리핑 — 수출통제·쿠바 긴장에 기술주 약세, 방어주·달러 강세",
+      "summary": "대중 AI 반도체 수출 통제 우려와 쿠바 지정학적 긴장 속 기술주·나스닥 소폭 하락, 방어주·달러 강세 (장 막판 반도체주 낙폭 만회)",
+      "page": "/markets/2026-12-28.html",
+      "files": [
+        {
+          "label": "한글 워드 ↓",
+          "href": "/markets/assets/us_market_2026-12-28_ko.docx"
+        },
+        {
+          "label": "영문 워드 ↓",
+          "href": "/markets/assets/us_market_2026-12-28_en.docx"
+        },
+        {
+          "label": "미리보기",
+          "href": "/markets/assets/us_market_2026-12-28_ko_preview.png"
+        },
+        {
+          "label": "나스닥 4종 차트",
+          "href": "/markets/assets/nasdaq_4charts_2026-12-28_ko.png"
+        }
+      ],
+      "tags": [
+        "미국증시",
+        "나스닥",
+        "S&P500",
+        "방어주"
+      ]
+    }
+  ]
+}

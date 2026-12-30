@@ -368,7 +368,7 @@
     gap: 24px;
     align-items: center;
   }
-  nav.navlinks a {
+  nav.navlinks a:not(.nav-cta) {
     color: rgba(255, 255, 255, 0.86);
     text-decoration: none;
     font-size: 0.92rem;
@@ -376,7 +376,7 @@
     padding: 8px 4px;
     transition: color 0.18s;
   }
-  nav.navlinks a:hover {
+  nav.navlinks a:not(.nav-cta):hover {
     color: var(--brass-light);
   }
   .nav-cta {
@@ -857,51 +857,6 @@
     word-break: keep-all;
   }
 
-  /* Hobbies grid */
-  .hobbies-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-  @media (max-width: 859px) {
-    .hobby-card:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-    }
-  }
-  .hobby-card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 24px 18px;
-    text-align: center;
-    transition: border-color 0.2s, transform 0.16s, box-shadow 0.2s;
-  }
-  .hobby-card:hover {
-    border-color: var(--brass);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(15, 34, 58, 0.06);
-  }
-  .hobby-icon {
-    width: 44px;
-    height: 44px;
-    margin: 0 auto 12px;
-    color: var(--brass);
-  }
-  .hobby-card h3 {
-    font-family: "Hahmlet", Georgia, serif;
-    font-weight: 700;
-    font-size: 1.08rem;
-    color: var(--navy);
-    margin: 0 0 6px;
-  }
-  .hobby-card p {
-    margin: 0;
-    font-size: 0.88rem;
-    color: var(--muted);
-    line-height: 1.55;
-    word-break: keep-all;
-  }
-
   /* Process Steps */
   .steps-grid {
     display: grid;
@@ -1143,10 +1098,6 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
-    .hobbies-grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
-    }
     .steps-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -1156,6 +1107,237 @@
       align-items: start;
     }
   }
+
+  /* ============================================================
+     v2 · 2026-12-30 — 멤버스 통합 / 시장 현황 6탭 / 자료실
+     ============================================================ */
+  .nav-drop-menu { min-width: 168px; }
+
+  /* Mobile navigation (hamburger) */
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--line-dark);
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    padding: 0;
+  }
+  .nav-toggle svg { width: 22px; height: 22px; }
+  .mobile-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--navy-deep);
+    border-top: 1px solid var(--line-dark);
+    border-bottom: 2px solid var(--brass);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32);
+    padding: 8px 20px 16px;
+    max-height: calc(100vh - 62px);
+    overflow-y: auto;
+  }
+  .mobile-nav.open { display: block; }
+  .mobile-nav a {
+    display: block;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-size: 0.98rem;
+    font-weight: 600;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .mobile-nav a:hover { color: var(--brass-light); }
+  .mobile-nav a.mn-cta {
+    background: var(--brass);
+    color: #fff;
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin: 6px 0;
+    border-bottom: none;
+    text-align: center;
+  }
+  .mobile-nav .mn-group > a { border-bottom: none; }
+  .mobile-nav .mn-sub {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 10px;
+    padding: 0 0 10px 10px;
+  }
+  .mobile-nav .mn-sub a {
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 9px 4px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.78);
+  }
+  @media (min-width: 768px) {
+    .nav-toggle, .mobile-nav { display: none !important; }
+  }
+
+  /* Members — partners sub-heading & 2-card grid */
+  .members-subhead {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 44px 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--navy);
+  }
+  .members-subtitle {
+    font-family: "Hahmlet", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.12rem;
+    color: var(--navy);
+    margin: 0;
+  }
+  .members-suben {
+    font-size: 0.78rem;
+    color: var(--brass);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  @media (min-width: 768px) {
+    .members-grid.members-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* Market data warehouse panels */
+  .mkt-subhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin: 4px 0 12px;
+    font-family: "Hahmlet", Georgia, serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .mkt-subhead small {
+    font-family: "Pretendard", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+  .mkt-wh {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 20px 18px;
+  }
+  .mkt-wh-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .mkt-wh-title {
+    font-family: "Hahmlet", Georgia, serif;
+    font-size: 1.14rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 4px;
+  }
+  .mkt-wh-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    max-width: 560px;
+    word-break: keep-all;
+  }
+  .mkt-wh-open {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.16s;
+  }
+  .mkt-wh-open:hover { background: var(--brass); }
+  .mkt-wh-list { display: grid; gap: 10px; }
+  .mkt-wh-empty {
+    background: var(--ivory);
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 22px 16px;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+  .mkt-wh-item {
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--brass);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .mkt-wh-date {
+    font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--brass);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+  .mkt-wh-item-title {
+    display: block;
+    font-family: "Hahmlet", Georgia, serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+    line-height: 1.45;
+    margin-bottom: 5px;
+    word-break: keep-all;
+  }
+  a.mkt-wh-item-title:hover { color: var(--brass); }
+  .mkt-wh-item-sum {
+    margin: 0 0 8px;
+    font-size: 0.86rem;
+    color: var(--ink);
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  .mkt-wh-item-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mkt-wh-item-links a {
+    display: inline-block;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--navy);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    text-decoration: none;
+  }
+  .mkt-wh-item-links a:hover { border-color: var(--brass); }
+  .footer-warehouse {
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 0.8rem;
+  }
+  .footer-warehouse a { color: var(--brass-light); text-decoration: none; }
+  .footer-warehouse a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -1174,22 +1356,42 @@
       </div>
     </a>
     <nav class="navlinks" aria-label="주요 메뉴">
+      <a href="#members">멤버스</a>
       <a href="#services">자문 영역</a>
+      <a href="#process">진행 절차</a>
+      <a class="nav-cta" href="#contact">상담 신청</a>
       <div class="nav-drop">
-        <a href="#markets">시장 현황 ▾</a>
+        <a href="#markets" aria-haspopup="true">시장 현황 ▾</a>
         <div class="nav-drop-menu">
-          <a href="#markets" data-mkt-jump="ny">지난밤 뉴욕증시</a>
-          <a href="#markets" data-mkt-jump="kr">오늘 한국증시</a>
-          <a href="#markets" data-mkt-jump="other">기타 시장</a>
+          <a href="#markets" data-mkt-jump="summary">시장 요약</a>
+          <a href="#markets" data-mkt-jump="bonds">채권 시장</a>
+          <a href="#markets" data-mkt-jump="stocks">주식 시장</a>
+          <a href="#markets" data-mkt-jump="fx">환율</a>
+          <a href="#markets" data-mkt-jump="realestate">부동산</a>
+          <a href="#markets" data-mkt-jump="crypto">가상 자산</a>
         </div>
       </div>
-      <a href="#founder">대표 소개</a>
-      <a href="#members">Members</a>
-      <a href="#hobbies">취미 활동</a>
-      <a href="#process">진행 절차</a>
-      <a href="#contact">상담 문의</a>
     </nav>
-    <a class="nav-cta" href="#contact">상담 신청</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#members">멤버스</a>
+    <a href="#services">자문 영역</a>
+    <a href="#process">진행 절차</a>
+    <a class="mn-cta" href="#contact">상담 신청</a>
+    <div class="mn-group">
+      <a href="#markets">시장 현황</a>
+      <div class="mn-sub">
+        <a href="#markets" data-mkt-jump="summary">시장 요약</a>
+        <a href="#markets" data-mkt-jump="bonds">채권 시장</a>
+        <a href="#markets" data-mkt-jump="stocks">주식 시장</a>
+        <a href="#markets" data-mkt-jump="fx">환율</a>
+        <a href="#markets" data-mkt-jump="realestate">부동산</a>
+        <a href="#markets" data-mkt-jump="crypto">가상 자산</a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -1235,7 +1437,107 @@
   </div>
 </div>
 
-<section class="block" id="services">
+<section class="block" id="members">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-rule"></div>
+      <h2 class="sec-title">멤버스</h2>
+      <p class="sec-sub">㈜오코글로벌을 이끄는 대표이사와 파트너를 소개합니다. 자금부에서 시작해 채권시장협의회장, 기업금융 본부장, 법인 대표까지 — 한 우물을 40년 넘게 걸어온 실무 전문가와 함께합니다.</p>
+    </div>
+
+    <div class="ceo-layout">
+      <div class="ceo-photo-wrap">
+        <div class="ceo-photo-frame">
+          <img src="portrait.jpg" alt="전유문 대표이사">
+        </div>
+        <div class="ceo-caption">
+          <div class="ceo-name">전유문</div>
+          <div class="ceo-role">대표이사 · CEO</div>
+        </div>
+      </div>
+
+      <div>
+        <p class="ceo-quote">
+          “금융은 숫자가 아니라 사람과 기업의 내일을 지키는 일입니다.
+          화려한 말보다 정확한 판단으로, 조용하지만 든든한 동반자가 되겠습니다.”
+        </p>
+
+        <div class="career-grid">
+          <div class="career-col">
+            <h3>주요 경력</h3>
+            <ul class="career-list">
+              <li><strong>2015.7 ~ 현재</strong> 컨설팅법인 ㈜오코글로벌 대표</li>
+              <li><strong>2016 ~</strong> KB선물 사외이사 · ㈜인셈 감사 · ㈜일코전자 감사</li>
+              <li><strong>2015</strong> 금융연수원 및 KB인재개발부 교수</li>
+              <li><strong>2014</strong> KB국민은행 WM 사업부 Consultant</li>
+              <li><strong>2011 ~ 2013</strong> 서교동·대치동 기업금융 본부장</li>
+              <li><strong>2008</strong> PB 사업부장</li>
+              <li><strong>2004 ~ 2007</strong> 증권운용·트레이딩·금융공학 부장</li>
+              <li><strong>1999 ~ 2003</strong> 자금부 팀장</li>
+              <li><strong>대외 활동</strong> 국채 PD협의회장(2005) · 채권시장협의회장(2004)</li>
+            </ul>
+          </div>
+
+          <div class="career-col">
+            <h3>학력 · 자격 · 저술</h3>
+            <ul class="career-list">
+              <li><strong>명지대학교</strong> 경영대학 박사 Course Work 수료 (재무)</li>
+              <li><strong>Helsinki MBA</strong> 경영학 석사과정</li>
+              <li><strong>고려대학교</strong> 부동산 전문과정 수료</li>
+              <li><strong>건국대학교</strong> 축산대학 졸업 (1982)</li>
+              <li><strong>경동고등학교</strong> 졸업 (1977)</li>
+              <li><strong>자격증</strong> 기업회생관리사(2017, 한국생산성본부) · 공인중개사(2000)</li>
+              <li><strong>저술</strong> 『금융지식이 미래의 부를 결정한다』(2006)</li>
+              <li><strong>강의·기고</strong> 서울시청·한화그룹·중소기업중앙회·월간『금융』 등</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="members-subhead">
+      <h3 class="members-subtitle">파트너</h3>
+      <span class="members-suben">Partners</span>
+    </div>
+
+    <div class="members-grid members-grid-2">
+      <div class="member-card">
+        <div class="member-top">
+          <div class="member-avatar-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="member-name">박흥준</h3>
+            <div class="member-role">파트너 · Partner</div>
+          </div>
+        </div>
+        <p class="member-desc">㈜오코글로벌 파트너. 이력 및 사진 추후 등록 예정.</p>
+      </div>
+
+      <div class="member-card">
+        <div class="member-top">
+          <div class="member-avatar-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="member-name">김교란</h3>
+            <div class="member-role">파트너 · Partner</div>
+          </div>
+        </div>
+        <p class="member-desc">㈜오코글로벌 파트너. 이력 및 사진 추후 등록 예정.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="services">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-rule"></div>
@@ -1372,187 +1674,6 @@
   </div>
 </section>
 
-<section class="block alt" id="founder">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-rule"></div>
-      <h2 class="sec-title">대표이사 소개</h2>
-      <p class="sec-sub">자금부에서 시작해 채권시장협의회장, 기업금융 본부장, 법인 대표까지 — 한 우물을 40년 넘게 걸어온 실무 전문가입니다.</p>
-    </div>
-
-    <div class="ceo-layout">
-      <div class="ceo-photo-wrap">
-        <div class="ceo-photo-frame">
-          <img src="portrait.jpg" alt="전유문 대표이사">
-        </div>
-        <div class="ceo-caption">
-          <div class="ceo-name">전유문</div>
-          <div class="ceo-role">대표이사 · 컨설팅법인 ㈜오코글로벌</div>
-        </div>
-      </div>
-
-      <div>
-        <p class="ceo-quote">
-          “금융은 숫자가 아니라 사람과 기업의 내일을 지키는 일입니다.
-          화려한 말보다 정확한 판단으로, 조용하지만 든든한 동반자가 되겠습니다.”
-        </p>
-
-        <div class="career-grid">
-          <div class="career-col">
-            <h3>주요 경력</h3>
-            <ul class="career-list">
-              <li><strong>2015.7 ~ 현재</strong> 컨설팅법인 ㈜오코글로벌 대표</li>
-              <li><strong>2016 ~</strong> KB선물 사외이사 · ㈜인셈 감사 · ㈜일코전자 감사</li>
-              <li><strong>2015</strong> 금융연수원 및 KB인재개발부 교수</li>
-              <li><strong>2014</strong> KB국민은행 WM 사업부 Consultant</li>
-              <li><strong>2011 ~ 2013</strong> 서교동·대치동 기업금융 본부장</li>
-              <li><strong>2008</strong> PB 사업부장</li>
-              <li><strong>2004 ~ 2007</strong> 증권운용·트레이딩·금융공학 부장</li>
-              <li><strong>1999 ~ 2003</strong> 자금부 팀장</li>
-              <li><strong>대외 활동</strong> 국채 PD협의회장(2005) · 채권시장협의회장(2004)</li>
-            </ul>
-          </div>
-
-          <div class="career-col">
-            <h3>학력 · 자격 · 저술</h3>
-            <ul class="career-list">
-              <li><strong>명지대학교</strong> 경영대학 박사 Course Work 수료 (재무)</li>
-              <li><strong>Helsinki MBA</strong> 경영학 석사과정</li>
-              <li><strong>고려대학교</strong> 부동산 전문과정 수료</li>
-              <li><strong>건국대학교</strong> 축산대학 졸업 (1982)</li>
-              <li><strong>경동고등학교</strong> 졸업 (1977)</li>
-              <li><strong>자격증</strong> 기업회생관리사(2017, 한국생산성본부) · 공인중개사(2000)</li>
-              <li><strong>저술</strong> 『금융지식이 미래의 부를 결정한다』(2006)</li>
-              <li><strong>강의·기고</strong> 서울시청·한화그룹·중소기업중앙회·월간『금융』 등</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="members">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-rule"></div>
-      <h2 class="sec-title">Members</h2>
-      <p class="sec-sub">㈜오코글로벌의 핵심 인력과 협업 전문가 네트워크를 소개합니다.</p>
-    </div>
-
-    <div class="members-grid">
-      <div class="member-card">
-        <div class="member-top">
-          <img class="member-avatar" src="portrait.jpg" alt="전유문 대표이사">
-          <div>
-            <h3 class="member-name">전유문</h3>
-            <div class="member-role">대표이사 · CEO</div>
-          </div>
-        </div>
-        <p class="member-desc">KB국민은행 33년(기업금융본부장·PB사업부장·증권운용부장 등), 채권시장협의회장 역임. Helsinki MBA · 기업회생관리사 · 공인중개사. 기업컨설팅 100여 회 수행.</p>
-      </div>
-
-      <div class="member-card">
-        <div class="member-top">
-          <div class="member-avatar-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="12" cy="8" r="4"/>
-              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-            </svg>
-          </div>
-          <div>
-            <h3 class="member-name">박흥준</h3>
-            <div class="member-role">파트너 · Partner</div>
-          </div>
-        </div>
-        <p class="member-desc">㈜오코글로벌 파트너. 주요 경력 및 담당 자문 분야는 추후 업데이트 예정입니다.</p>
-      </div>
-
-      <div class="member-card">
-        <div class="member-top">
-          <div class="member-avatar-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="12" cy="8" r="4"/>
-              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-            </svg>
-          </div>
-          <div>
-            <h3 class="member-name">김교란</h3>
-            <div class="member-role">파트너 · Partner</div>
-          </div>
-        </div>
-        <p class="member-desc">㈜오코글로벌 파트너. 주요 경력 및 담당 자문 분야는 추후 업데이트 예정입니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block alt" id="hobbies">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-rule"></div>
-      <h2 class="sec-title">나의 취미 활동</h2>
-      <p class="sec-sub">일과 숫자 밖에서도 균형 잡힌 일상을 가꾸며, 새로운 시선과 여유를 나눕니다.</p>
-    </div>
-
-    <div class="hobbies-grid">
-      <div class="hobby-card">
-        <svg class="hobby-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="24" cy="24" r="18"/>
-          <circle cx="24" cy="19" r="7" fill="#FFFFFF" stroke="currentColor"/>
-          <text x="24" y="23" text-anchor="middle" font-size="10" font-weight="700" fill="#0F223A" stroke="none">8</text>
-        </svg>
-        <h3>당구</h3>
-        <p>집중력과 각도의 감각으로 즐기는 한 판의 여유와 균형.</p>
-      </div>
-
-      <div class="hobby-card">
-        <svg class="hobby-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="6" y="18" width="36" height="12" rx="4"/>
-          <line x1="12" y1="22" x2="12" y2="26"/>
-          <line x1="18" y1="22" x2="18" y2="26"/>
-          <line x1="24" y1="22" x2="24" y2="26"/>
-          <line x1="30" y1="22" x2="30" y2="26"/>
-          <line x1="36" y1="22" x2="36" y2="26"/>
-        </svg>
-        <h3>하모니카</h3>
-        <p>숨결로 불어 넣는 따뜻한 선율, 마음을 쉬게 하는 작은 음악.</p>
-      </div>
-
-      <div class="hobby-card">
-        <svg class="hobby-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M24 8C14.6 8 7 15.2 7 24c0 6.5 4.4 11 10 11h3c2 0 3.2 1.2 3.2 3 0 2 1.8 3.2 4 3 8.2-.7 13.8-7.4 13.8-16.4C41 15.1 33.4 8 24 8z"/>
-          <circle cx="16" cy="20" r="2.2" fill="currentColor" stroke="none"/>
-          <circle cx="22" cy="15" r="2.2" fill="currentColor" stroke="none"/>
-          <circle cx="30" cy="17" r="2.2" fill="currentColor" stroke="none"/>
-          <circle cx="33" cy="24" r="2.2" fill="currentColor" stroke="none"/>
-        </svg>
-        <h3>그림 그리기</h3>
-        <p>종이 위에 천천히 쌓아 올리는 색감과 사유의 시간.</p>
-      </div>
-
-      <div class="hobby-card">
-        <svg class="hobby-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M8 16h6l3-5h14l3 5h6a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3z"/>
-          <circle cx="24" cy="27" r="7.5"/>
-          <circle cx="24" cy="27" r="3"/>
-        </svg>
-        <h3>사진 촬영</h3>
-        <p>길 위에서 만난 빛과 풍경, 지나가는 순간의 기록.</p>
-      </div>
-
-      <div class="hobby-card">
-        <svg class="hobby-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M24 39s-14-8.4-14-18.2A8.2 8.2 0 0 1 24 14.4a8.2 8.2 0 0 1 14 6.4C38 30.6 24 39 24 39z"/>
-          <path d="M13 24h5l3-5 4 10 3-5h7"/>
-        </svg>
-        <h3>건강</h3>
-        <p>꾸준한 움직임과 몸 관리, 오래도록 균형 있게 지키는 일상.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="block" id="process">
   <div class="wrap">
     <div class="sec-head">
@@ -1586,151 +1707,12 @@
   </div>
 </section>
 
-<section class="block" id="markets" style="background: rgba(15, 34, 58, 0.03); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+<section class="block alt" id="contact">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-rule"></div>
-      <h2 class="sec-title">시장 현황</h2>
-      <p class="sec-sub">글로벌 금융시장의 핵심 지표를 세 영역으로 나누어 매일 한눈에 살핍니다.</p>
-    </div>
-
-    <div class="mkt-tabs" role="tablist" aria-label="시장 현황 하부 메뉴">
-      <button class="mkt-tab active" type="button" role="tab" aria-selected="true" data-mkt="ny">지난밤 뉴욕증시</button>
-      <button class="mkt-tab" type="button" role="tab" aria-selected="false" data-mkt="kr">오늘 한국증시</button>
-      <button class="mkt-tab" type="button" role="tab" aria-selected="false" data-mkt="other">기타 시장</button>
-    </div>
-
-    <div class="mkt-quick-archive" aria-label="지난 리포트 보관함 바로가기">
-      <div class="mkt-quick-label">📚 날짜별 미국시장 리포트 보관함</div>
-      <div class="mkt-quick-links">
-        <a class="mkt-quick-pill" href="/markets/2026-12-29.html">2026-12-29(화)</a>
-        <a class="mkt-quick-pill" href="/markets/2026-12-28.html">2026-12-28(월)</a>
-        <a class="mkt-quick-pill primary" href="/markets/">전체 보관함 보기 →</a>
-      </div>
-    </div>
-
-    <div class="mkt-panel active" id="mkt-ny" role="tabpanel">
-      <div class="mkt-grid">
-        <div class="mkt-card">
-          <div class="mkt-name">나스닥 종합 (IXIC)</div>
-          <div class="mkt-val">24,936.33</div>
-          <div class="mkt-chg down">▼ 154.30 (-0.61%)</div>
-        </div>
-        <div class="mkt-card">
-          <div class="mkt-name">S&amp;P 500</div>
-          <div class="mkt-val">7,393.40</div>
-          <div class="mkt-chg down">▼ 25.57 (-0.34%)</div>
-        </div>
-        <div class="mkt-card">
-          <div class="mkt-name">다우존스 30</div>
-          <div class="mkt-val">50,455.94</div>
-          <div class="mkt-chg down">▼ 25.98 (-0.05%)</div>
-        </div>
-        <div class="mkt-card">
-          <div class="mkt-name">필라델피아 반도체</div>
-          <div class="mkt-val">9,634.80</div>
-          <div class="mkt-chg down">▼ 190.27 (-1.94%)</div>
-        </div>
-        <div class="mkt-card">
-          <div class="mkt-name">VIX (공포지수)</div>
-          <div class="mkt-val">15.55</div>
-          <div class="mkt-chg up">▲ 0.12 (+0.78%)</div>
-        </div>
-      </div>
-      <div class="mkt-note">
-        <strong>간밤 핵심 요약 ·</strong> 미 10년물 국채금리 5.064% 돌파와 중국 CXMT 경쟁·수출통제 우려로 반도체(SOX -1.94%)·나스닥(-0.61%)이 이틀째 하락했으나, 에너지 정유주(+1.30%)·모더나(+6.89%)·보안주(옥타 +4.99%)는 강세를 보였습니다.
-        <div class="mkt-stamp">기준: 2026-12-29(화) 미 동부 16:00 정규장 확정 종가 · 출처: Yahoo Finance, CNBC, MarketWatch, AP</div>
-      </div>
-      <div class="mkt-report-card">
-        <div class="mkt-report-head">
-          <div class="mkt-report-title">📰 2026-12-29(화) 미국 증시 데일리 브리핑 전문 (1쪽)</div>
-          <div class="mkt-report-actions">
-            <a class="mkt-report-btn" href="/markets/2026-12-29.html">영문판·상세 보기</a>
-            <a class="mkt-report-btn" href="/markets/assets/us_market_2026-12-29_ko.docx" download>한글 워드 ↓</a>
-            <a class="mkt-report-btn" href="/markets/assets/us_market_2026-12-29_en.docx" download>영문 워드 ↓</a>
-          </div>
-        </div>
-        <a href="/markets/assets/us_market_2026-12-29_ko_preview.png" target="_blank" rel="noopener">
-          <img src="/markets/assets/us_market_2026-12-29_ko_preview.png" alt="2026년 12월 29일 미국 증시 데일리 브리핑 전문" style="width: 100%; max-width: 780px; height: auto; border-radius: 6px; border: 1px solid var(--line); display: block; margin: 0 auto;">
-        </a>
-      </div>
-      <div style="margin-top: 18px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; text-align: center;">
-        <div style="font-size: 0.86rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; text-align: left;">📊 별지 · 나스닥 종합지수 4종 차트 (월봉 10년 · 주봉 3년 · 일봉 1년 · 일중 30분봉)</div>
-        <img src="nasdaq_4charts.png" alt="나스닥 종합지수 4종 차트" style="width: 100%; max-width: 780px; height: auto; border-radius: 6px; display: block; margin: 0 auto;">
-      </div>
-    </div>
-
-    <div class="mkt-panel" id="mkt-kr" role="tabpanel">
-      <div class="mkt-grid">
-        <div class="mkt-card">
-          <div class="mkt-name">코스피 (KOSPI)</div>
-          <div class="mkt-val">5,139.09</div>
-          <div class="mkt-chg down">▼ 2.05% (12/28 마감)</div>
-        </div>
-        <div class="mkt-card">
-          <div class="mkt-name">코스닥 (KOSDAQ)</div>
-          <div class="mkt-val">737.70</div>
-          <div class="mkt-chg up">▲ 0.06% (12/28 마감)</div>
-        </div>
-        <div class="mkt-card">
-          <div class="mkt-name">원·달러 환율</div>
-          <div class="mkt-val">1,335.55원</div>
-          <div class="mkt-chg up">▲ 0.17% (12/28 마감)</div>
-        </div>
-      </div>
-      <div class="mkt-note">
-        <strong>오늘 체크 포인트 ·</strong> 현재 국내 증시 개장 전으로 직전 거래일(12/28) 마감 기준입니다. 미국 반도체 규제 이슈로 눌렸던 코스피 대형 반도체주가 간밤 필라델피아 반도체지수 반등(+0.84%)을 어떻게 반영할지 주목됩니다.
-        <div class="mkt-stamp">기준: 2026-12-28(월) 서울 마감 기준 · 장 개장(09:00) 이후 업데이트</div>
-      </div>
-    </div>
-
-    <div class="mkt-panel" id="mkt-other" role="tabpanel">
-      <div class="mkt-grid">
-        <div class="mkt-card">
-          <div class="mkt-name">미 국채 10년물 금리</div>
-          <div class="mkt-val">5.064%</div>
-          <div class="mkt-chg up">▲ +0.028%p</div>
-        </div>
-        <div class="mkt-card">
-          <div class="mkt-name">달러 인덱스 (DXY)</div>
-          <div class="mkt-val">106.77</div>
-          <div class="mkt-chg up">▲ +0.35%</div>
-        </div>
-        <div class="mkt-card">
-          <div class="mkt-name">WTI 국제유가</div>
-          <div class="mkt-val">$78.75</div>
-          <div class="mkt-chg down">▼ -1.43% / 배럴</div>
-        </div>
-        <div class="mkt-card">
-          <div class="mkt-name">국제 금 (Gold)</div>
-          <div class="mkt-val">$3,557.80</div>
-          <div class="mkt-chg down">▼ -1.26%</div>
-        </div>
-        <div class="mkt-card">
-          <div class="mkt-name">비트코인 (BTC)</div>
-          <div class="mkt-val">$48,137.51</div>
-          <div class="mkt-chg down">▼ -1.69%</div>
-        </div>
-      </div>
-      <div class="mkt-note">
-        <strong>기타 시장 해석 ·</strong> 장기 금리가 5.06%를 돌파하고 달러가 강세를 지속하면서 금·비트코인 등 무수익·위험자산이 하락했으며, WTI 유가도 4거래일 연속 내려 78달러 후반에서 마감했습니다.
-        <div class="mkt-stamp">기준: 2026-12-29(화) 마감 확정 · 출처: Yahoo Finance (상승 빨강 · 하락 파랑 한국 기준)</div>
-      </div>
-    </div>
-
-    <div class="mkt-archive-cta">
-      <a class="mkt-archive-btn" href="/markets/">지난 리포트 보관함 보기 →</a>
-      <div class="mkt-archive-sub">날짜별 「미국 증시 데일리 브리핑」 한글·영문판과 나스닥 4종 차트 별지를 다시 볼 수 있습니다.</div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="contact">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-rule"></div>
-      <h2 class="sec-title">상담 문의</h2>
-      <p class="sec-sub">모든 문의 내용은 철저히 비밀로 보호되며, 대표이사가 직접 확인 후 회신드립니다.</p>
+      <h2 class="sec-title">상담 신청</h2>
+      <p class="sec-sub">모든 상담 신청 내용은 철저히 비밀로 보호되며, 대표이사가 직접 확인 후 회신드립니다.</p>
     </div>
 
     <div class="contact-layout">
@@ -1794,9 +1776,222 @@
             <textarea id="inqMsg" name="message" placeholder="현재 고민 중이신 사항을 간단히 적어 주세요." required></textarea>
           </div>
           <div class="form-error" id="formError"></div>
-          <button class="btn-primary" id="inqSubmitBtn" type="submit">상담 문의 남기기</button>
+          <button class="btn-primary" id="inqSubmitBtn" type="submit">상담 신청하기</button>
           <div class="form-done" id="formDone"></div>
         </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="markets" style="background: rgba(15, 34, 58, 0.03); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-rule"></div>
+      <h2 class="sec-title">시장 현황</h2>
+      <p class="sec-sub">미국 증시 마감 브리핑과 채권·주식·환율·부동산·가상 자산 5개 시장의 분석 자료를 한곳에서 살핍니다.</p>
+    </div>
+
+    <div class="mkt-tabs" role="tablist" aria-label="시장 현황 하부 메뉴">
+      <button class="mkt-tab active" type="button" role="tab" aria-selected="true" aria-controls="mkt-summary" data-mkt="summary">시장 요약</button>
+      <button class="mkt-tab" type="button" role="tab" aria-selected="false" aria-controls="mkt-bonds" data-mkt="bonds">채권 시장</button>
+      <button class="mkt-tab" type="button" role="tab" aria-selected="false" aria-controls="mkt-stocks" data-mkt="stocks">주식 시장</button>
+      <button class="mkt-tab" type="button" role="tab" aria-selected="false" aria-controls="mkt-fx" data-mkt="fx">환율</button>
+      <button class="mkt-tab" type="button" role="tab" aria-selected="false" aria-controls="mkt-realestate" data-mkt="realestate">부동산</button>
+      <button class="mkt-tab" type="button" role="tab" aria-selected="false" aria-controls="mkt-crypto" data-mkt="crypto">가상 자산</button>
+    </div>
+
+    <div class="mkt-panel active" id="mkt-summary" role="tabpanel" aria-label="시장 요약">
+      <div class="mkt-quick-archive" aria-label="지난 리포트 보관함 바로가기">
+        <div class="mkt-quick-label">📚 날짜별 미국시장 리포트 보관함</div>
+        <div class="mkt-quick-links">
+          <a class="mkt-quick-pill" href="/markets/2026-12-29.html">2026-12-29(화)</a>
+          <a class="mkt-quick-pill" href="/markets/2026-12-28.html">2026-12-28(월)</a>
+          <a class="mkt-quick-pill primary" href="/markets/">전체 보관함 보기 →</a>
+        </div>
+      </div>
+
+      <div class="mkt-subhead">주요 지수 <small>2026-12-29(화) 미 동부 16:00 정규장 확정 종가</small></div>
+      <div class="mkt-grid">
+        <div class="mkt-card">
+          <div class="mkt-name">나스닥 종합 (IXIC)</div>
+          <div class="mkt-val">24,936.33</div>
+          <div class="mkt-chg down">▼ 154.30 (-0.61%)</div>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-name">S&amp;P 500</div>
+          <div class="mkt-val">7,393.40</div>
+          <div class="mkt-chg down">▼ 25.57 (-0.34%)</div>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-name">다우존스 30</div>
+          <div class="mkt-val">50,455.94</div>
+          <div class="mkt-chg down">▼ 25.98 (-0.05%)</div>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-name">필라델피아 반도체</div>
+          <div class="mkt-val">9,634.80</div>
+          <div class="mkt-chg down">▼ 190.27 (-1.94%)</div>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-name">VIX (공포지수)</div>
+          <div class="mkt-val">15.55</div>
+          <div class="mkt-chg up">▲ 0.12 (+0.78%)</div>
+        </div>
+      </div>
+
+      <div class="mkt-subhead">기타 시장 <small>미 10년물 국채금리 · 달러 인덱스 · WTI · 국제 금 · 비트코인</small></div>
+      <div class="mkt-grid">
+        <div class="mkt-card">
+          <div class="mkt-name">미 국채 10년물 금리</div>
+          <div class="mkt-val">5.064%</div>
+          <div class="mkt-chg up">▲ +0.028%p</div>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-name">달러 인덱스 (DXY)</div>
+          <div class="mkt-val">106.77</div>
+          <div class="mkt-chg up">▲ +0.35%</div>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-name">WTI 국제유가</div>
+          <div class="mkt-val">$78.75</div>
+          <div class="mkt-chg down">▼ -1.43% / 배럴</div>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-name">국제 금 (Gold)</div>
+          <div class="mkt-val">$3,557.80</div>
+          <div class="mkt-chg down">▼ -1.26%</div>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-name">비트코인 (BTC)</div>
+          <div class="mkt-val">$48,137.51</div>
+          <div class="mkt-chg down">▼ -1.69%</div>
+        </div>
+      </div>
+
+      <div class="mkt-note">
+        <strong>간밤 핵심 요약 ·</strong> 미 10년물 국채금리 5.064% 돌파와 중국 CXMT 경쟁·수출통제 우려로 반도체(SOX -1.94%)·나스닥(-0.61%)이 이틀째 하락했으나, 에너지 정유주(+1.30%)·모더나(+6.89%)·보안주(옥타 +4.99%)는 강세를 보였습니다.
+        <div class="mkt-stamp">기준: 2026-12-29(화) 미 동부 16:00 정규장 확정 종가 · 출처: Yahoo Finance, CNBC, MarketWatch, AP</div>
+      </div>
+      <div class="mkt-note" style="margin-top: 12px;">
+        <strong>기타 시장 해석 ·</strong> 장기 금리가 5.06%를 돌파하고 달러가 강세를 지속하면서 금·비트코인 등 무수익·위험자산이 하락했으며, WTI 유가도 4거래일 연속 내려 78달러 후반에서 마감했습니다.
+        <div class="mkt-stamp">기준: 2026-12-29(화) 마감 확정 · 출처: Yahoo Finance (상승 빨강 · 하락 파랑 한국 기준)</div>
+      </div>
+
+      <div class="mkt-report-card">
+        <div class="mkt-report-head">
+          <div class="mkt-report-title">📰 2026-12-29(화) 미국 증시 데일리 브리핑 전문 (1쪽)</div>
+          <div class="mkt-report-actions">
+            <a class="mkt-report-btn" href="/markets/2026-12-29.html">영문판·상세 보기</a>
+            <a class="mkt-report-btn" href="/markets/assets/us_market_2026-12-29_ko.docx" download>한글 워드 ↓</a>
+            <a class="mkt-report-btn" href="/markets/assets/us_market_2026-12-29_en.docx" download>영문 워드 ↓</a>
+          </div>
+        </div>
+        <a href="/markets/assets/us_market_2026-12-29_ko_preview.png" target="_blank" rel="noopener">
+          <img src="/markets/assets/us_market_2026-12-29_ko_preview.png" alt="2026년 12월 29일 미국 증시 데일리 브리핑 전문" style="width: 100%; max-width: 780px; height: auto; border-radius: 6px; border: 1px solid var(--line); display: block; margin: 0 auto;">
+        </a>
+      </div>
+      <div style="margin-top: 18px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; text-align: center;">
+        <div style="font-size: 0.86rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; text-align: left;">📊 별지 · 나스닥 종합지수 4종 차트 (월봉 10년 · 주봉 3년 · 일봉 1년 · 일중 30분봉)</div>
+        <img src="nasdaq_4charts.png" alt="나스닥 종합지수 4종 차트" style="width: 100%; max-width: 780px; height: auto; border-radius: 6px; display: block; margin: 0 auto;">
+      </div>
+    </div>
+
+    <div class="mkt-panel" id="mkt-bonds" role="tabpanel">
+      <div class="mkt-wh">
+        <div class="mkt-wh-head">
+          <div>
+            <h3 class="mkt-wh-title">채권 시장 자료실</h3>
+            <p class="mkt-wh-desc">미 국채·국고채 금리 흐름과 듀레이션, 금리 사이클 관련 분석 자료를 날짜순으로 정리합니다.</p>
+          </div>
+          <a class="mkt-wh-open" href="/data/bonds/">채권 시장 전체 자료실 열기 →</a>
+        </div>
+        <div class="mkt-wh-list" data-wh="bonds" data-wh-empty="아직 등록된 자료가 없습니다. 새 분석 자료가 올라오면 이곳에 날짜순으로 자동 정리됩니다.">
+          <div class="mkt-wh-empty">아직 등록된 자료가 없습니다. 새 분석 자료가 올라오면 이곳에 날짜순으로 자동 정리됩니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mkt-panel" id="mkt-stocks" role="tabpanel">
+      <div class="mkt-wh">
+        <div class="mkt-wh-head">
+          <div>
+            <h3 class="mkt-wh-title">주식 시장 자료실</h3>
+            <p class="mkt-wh-desc">미국·한국 증시 마감 브리핑과 주요 지수·업종 분석 자료를 날짜순으로 정리합니다.</p>
+          </div>
+          <a class="mkt-wh-open" href="/data/stocks/">주식 시장 전체 자료실 열기 →</a>
+        </div>
+        <div class="mkt-wh-list" data-wh="stocks" data-wh-empty="아직 등록된 자료가 없습니다. 새 분석 자료가 올라오면 이곳에 날짜순으로 자동 정리됩니다.">
+          <div class="mkt-wh-item">
+            <div class="mkt-wh-date">2026-12-29(화)</div>
+            <a class="mkt-wh-item-title" href="/markets/2026-12-29.html">미국 증시 마감 데일리 브리핑 — 금리 5.06% 돌파·반도체 급락, 나스닥 이틀째 하락</a>
+            <p class="mkt-wh-item-sum">미 10년물 국채금리 5.06% 돌파와 대중 메모리 경쟁·수출통제 우려로 반도체(SOX -1.94%)·나스닥(-0.61%) 이틀째 하락, 에너지·보안주 선방</p>
+            <div class="mkt-wh-item-links">
+              <a href="/markets/2026-12-29.html">리포트 보기 →</a>
+              <a href="/markets/assets/us_market_2026-12-29_ko.docx" download>한글 워드 ↓</a>
+              <a href="/markets/assets/us_market_2026-12-29_en.docx" download>영문 워드 ↓</a>
+              <a href="/markets/assets/us_market_2026-12-29_ko_preview.png" target="_blank" rel="noopener">미리보기</a>
+              <a href="/markets/assets/nasdaq_4charts_2026-12-29_ko.png" target="_blank" rel="noopener">나스닥 4종 차트</a>
+            </div>
+          </div>
+          <div class="mkt-wh-item">
+            <div class="mkt-wh-date">2026-12-28(월)</div>
+            <a class="mkt-wh-item-title" href="/markets/2026-12-28.html">미국 증시 마감 데일리 브리핑 — 수출통제·쿠바 긴장에 기술주 약세, 방어주·달러 강세</a>
+            <p class="mkt-wh-item-sum">대중 AI 반도체 수출 통제 우려와 쿠바 지정학적 긴장 속 기술주·나스닥 소폭 하락, 방어주·달러 강세 (장 막판 반도체주 낙폭 만회)</p>
+            <div class="mkt-wh-item-links">
+              <a href="/markets/2026-12-28.html">리포트 보기 →</a>
+              <a href="/markets/assets/us_market_2026-12-28_ko.docx" download>한글 워드 ↓</a>
+              <a href="/markets/assets/us_market_2026-12-28_en.docx" download>영문 워드 ↓</a>
+              <a href="/markets/assets/us_market_2026-12-28_ko_preview.png" target="_blank" rel="noopener">미리보기</a>
+              <a href="/markets/assets/nasdaq_4charts_2026-12-28_ko.png" target="_blank" rel="noopener">나스닥 4종 차트</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mkt-panel" id="mkt-fx" role="tabpanel">
+      <div class="mkt-wh">
+        <div class="mkt-wh-head">
+          <div>
+            <h3 class="mkt-wh-title">환율 자료실</h3>
+            <p class="mkt-wh-desc">원·달러 환율과 주요 통화, 달러 인덱스 흐름 분석 자료를 날짜순으로 정리합니다.</p>
+          </div>
+          <a class="mkt-wh-open" href="/data/fx/">환율 전체 자료실 열기 →</a>
+        </div>
+        <div class="mkt-wh-list" data-wh="fx" data-wh-empty="아직 등록된 자료가 없습니다. 새 분석 자료가 올라오면 이곳에 날짜순으로 자동 정리됩니다.">
+          <div class="mkt-wh-empty">아직 등록된 자료가 없습니다. 새 분석 자료가 올라오면 이곳에 날짜순으로 자동 정리됩니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mkt-panel" id="mkt-realestate" role="tabpanel">
+      <div class="mkt-wh">
+        <div class="mkt-wh-head">
+          <div>
+            <h3 class="mkt-wh-title">부동산 자료실</h3>
+            <p class="mkt-wh-desc">아파트·상가·오피스 시장 동향과 부동산 세제·정책 분석 자료를 날짜순으로 정리합니다.</p>
+          </div>
+          <a class="mkt-wh-open" href="/data/realestate/">부동산 전체 자료실 열기 →</a>
+        </div>
+        <div class="mkt-wh-list" data-wh="realestate" data-wh-empty="아직 등록된 자료가 없습니다. 새 분석 자료가 올라오면 이곳에 날짜순으로 자동 정리됩니다.">
+          <div class="mkt-wh-empty">아직 등록된 자료가 없습니다. 새 분석 자료가 올라오면 이곳에 날짜순으로 자동 정리됩니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mkt-panel" id="mkt-crypto" role="tabpanel">
+      <div class="mkt-wh">
+        <div class="mkt-wh-head">
+          <div>
+            <h3 class="mkt-wh-title">가상 자산 자료실</h3>
+            <p class="mkt-wh-desc">비트코인·이더리움 등 가상 자산 시장 동향과 규제·제도 변화 자료를 날짜순으로 정리합니다.</p>
+          </div>
+          <a class="mkt-wh-open" href="/data/crypto/">가상 자산 전체 자료실 열기 →</a>
+        </div>
+        <div class="mkt-wh-list" data-wh="crypto" data-wh-empty="아직 등록된 자료가 없습니다. 새 분석 자료가 올라오면 이곳에 날짜순으로 자동 정리됩니다.">
+          <div class="mkt-wh-empty">아직 등록된 자료가 없습니다. 새 분석 자료가 올라오면 이곳에 날짜순으로 자동 정리됩니다.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -1806,6 +2001,15 @@
   <div class="footer-inner">
     <div class="footer-brand">컨설팅법인 주식회사 오코글로벌 (OHCO GLOBAL)</div>
     <div>대표이사 전유문 &nbsp;|&nbsp; 서울특별시 서대문구 홍제동 176-1 &nbsp;|&nbsp; gentlemun@naver.com &nbsp;|&nbsp; 010-3996-2986</div>
+    <div class="footer-warehouse">
+      <span>시장 자료실:</span>
+      <a href="/data/bonds/">채권 시장</a>
+      <a href="/data/stocks/">주식 시장</a>
+      <a href="/data/fx/">환율</a>
+      <a href="/data/realestate/">부동산</a>
+      <a href="/data/crypto/">가상 자산</a>
+      <a href="/markets/">미국 증시 리포트 보관함</a>
+    </div>
     <div class="footer-disclaimer">
       본 홈페이지의 내용은 금융·경영·자산관리 자문 안내를 위한 것이며, 특정 금융투자상품의 매매 권유나 투자 수익을 보장하지 않습니다.
       법률·세무 관련 대리 업무는 관련 법령에 따라 변호사·세무사 등 전문 자격사와의 협업을 통해 진행됩니다.
@@ -1814,8 +2018,10 @@
 </footer>
 
 <script>
-  // Market status tabs & top-nav submenu jump
+  // ---- Market tabs (6) & nav submenu jump ----
+  const MKT_TABS = ['summary', 'bonds', 'stocks', 'fx', 'realestate', 'crypto'];
   function activateMarketTab(key) {
+    if (!MKT_TABS.includes(key)) key = 'summary';
     document.querySelectorAll('.mkt-tab').forEach((t) => {
       const on = t.dataset.mkt === key;
       t.classList.toggle('active', on);
@@ -1831,6 +2037,75 @@
   document.querySelectorAll('[data-mkt-jump]').forEach((link) => {
     link.addEventListener('click', () => activateMarketTab(link.dataset.mktJump));
   });
+  // Deep link: /#markets-bonds → opens that tab and scrolls to #markets
+  (function () {
+    const m = (location.hash || '').match(/^#markets-([a-z]+)$/);
+    if (m) {
+      activateMarketTab(m[1]);
+      const sec = document.getElementById('markets');
+      if (sec) requestAnimationFrame(() => sec.scrollIntoView());
+    }
+  })();
+
+  // ---- Mobile hamburger nav ----
+  const navToggle = document.getElementById('navToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  if (navToggle && mobileNav) {
+    const setNav = (open) => {
+      mobileNav.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    };
+    navToggle.addEventListener('click', () => setNav(!mobileNav.classList.contains('open')));
+    mobileNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setNav(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
+  }
+
+  // ---- Market data warehouse panels: load /data/{cat}/items.json ----
+  const WH_CATS = ['bonds', 'stocks', 'fx', 'realestate', 'crypto'];
+  function whEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function renderWhItem(it) {
+    const card = whEl('div', 'mkt-wh-item');
+    if (it.date) card.appendChild(whEl('div', 'mkt-wh-date', it.date + (it.weekday_ko ? '(' + it.weekday_ko + ')' : '')));
+    const title = whEl(it.page ? 'a' : 'div', 'mkt-wh-item-title', it.title || '자료');
+    if (it.page) title.setAttribute('href', it.page);
+    card.appendChild(title);
+    if (it.summary) card.appendChild(whEl('p', 'mkt-wh-item-sum', it.summary));
+    const files = Array.isArray(it.files) ? it.files.filter((f) => f && f.href) : [];
+    if (files.length) {
+      const row = whEl('div', 'mkt-wh-item-links');
+      files.forEach((f) => {
+        const a = whEl('a', '', f.label || '자료 보기');
+        a.setAttribute('href', f.href);
+        if (/\.(docx?|xlsx?|pptx?|hwp|hwpx|pdf|zip)(\?.*)?$/i.test(f.href)) a.setAttribute('download', '');
+        if (/\.(png|jpe?g|webp)(\?.*)?$/i.test(f.href)) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
+        row.appendChild(a);
+      });
+      card.appendChild(row);
+    }
+    return card;
+  }
+  async function loadWarehouse(cat) {
+    const box = document.querySelector('[data-wh="' + cat + '"]');
+    if (!box) return;
+    try {
+      const res = await fetch('/data/' + cat + '/items.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const items = Array.isArray(data.items) ? data.items : [];
+      if (!items.length) return; // keep static placeholder
+      box.innerHTML = '';
+      items.forEach((it) => box.appendChild(renderWhItem(it)));
+    } catch (err) {
+      /* keep the static fallback already in the HTML */
+    }
+  }
+  WH_CATS.forEach(loadWarehouse);
 
   // Expandable service cards
   document.querySelectorAll('.svc-btn').forEach((btn) => {
@@ -1875,7 +2150,7 @@
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       form.reset();
-      doneEl.textContent = '상담 문의가 ㈜오코글로벌로 정상 접수되었습니다. 확인 후 빠른 시일 내에 회신드리겠습니다.';
+      doneEl.textContent = '상담 신청이 ㈜오코글로벌로 정상 접수되었습니다. 확인 후 빠른 시일 내에 회신드리겠습니다.';
       doneEl.style.display = 'block';
     } catch (err) {
       errEl.textContent = '전송 중 일시적인 오류가 발생했습니다. 번거로우시겠지만 010-3996-2986 또는 gentlemun@naver.com으로 직접 연락 부탁드립니다.';
@@ -1886,5 +2161,6 @@
     }
   });
 </script>
+
 </body>
 </html>
