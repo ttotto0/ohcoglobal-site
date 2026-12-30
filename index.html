@@ -2077,8 +2077,13 @@
     card.appendChild(title);
     if (it.summary) card.appendChild(whEl('p', 'mkt-wh-item-sum', it.summary));
     const files = Array.isArray(it.files) ? it.files.filter((f) => f && f.href) : [];
-    if (files.length) {
+    if (it.page || files.length) {
       const row = whEl('div', 'mkt-wh-item-links');
+      if (it.page) {
+        const main = whEl('a', '', '리포트 보기 →');
+        main.setAttribute('href', it.page);
+        row.appendChild(main);
+      }
       files.forEach((f) => {
         const a = whEl('a', '', f.label || '자료 보기');
         a.setAttribute('href', f.href);
