@@ -1,0 +1,60 @@
+{
+  "schema": "ohcoglobal-market-archive/1",
+  "title": "OHCO GLOBAL · U.S. Market Closing Report Archive",
+  "title_ko": "미국 증시 마감 리포트 보관함",
+  "base_url": "https://ohcoglobal.com",
+  "archive_url": "/markets/",
+  "sort": "date desc (newest first)",
+  "updated": "2026-12-30",
+  "note": "매일 08:30 KST 미국시장 마감 리포트 발송 후 새 날짜 항목을 reports[0]에 추가하고, markets/index.html의 마커(<!-- REPORT-CARD:START ... -->) 앞에 카드를, markets/YYYY-MM-DD.html을 새로 만들며, sitemap.xml에 URL을 추가한다. 절차는 markets/README.md 참고.",
+  "reports": [
+    {
+      "date": "2026-12-29",
+      "weekday_ko": "화",
+      "page": "/markets/2026-12-29.html",
+      "headline_ko": "금리 5.06% 돌파·반도체 급락, 나스닥 이틀째 하락",
+      "takeaway_ko": "미 10년물 국채금리 5.06% 돌파와 대중 메모리 경쟁·수출통제 우려로 반도체(SOX -1.94%)·나스닥(-0.61%) 이틀째 하락, 에너지·보안주 선방",
+      "takeaway_en": "U.S. stocks logged back-to-back losses as the 10-year yield climbed past 5.06% and memory/chip stocks tumbled (SOX -1.94%), while energy refiners and cybersecurity rallied.",
+      "indices": [
+        { "key": "nasdaq", "name_ko": "나스닥 종합", "name_en": "Nasdaq Composite", "close": "24,936.33", "change": "-0.61%", "dir": "down" },
+        { "key": "sp500", "name_ko": "S&P 500", "name_en": "S&P 500", "close": "7,393.40", "change": "-0.34%", "dir": "down" },
+        { "key": "dow", "name_ko": "다우존스 30", "name_en": "Dow Jones 30", "close": "50,455.94", "change": "-0.05%", "dir": "down" },
+        { "key": "sox", "name_ko": "필라델피아 반도체", "name_en": "PHLX Semi (SOX)", "close": "9,634.80", "change": "-1.94%", "dir": "down" },
+        { "key": "vix", "name_ko": "VIX", "name_en": "VIX", "close": "15.55", "change": "+0.78%", "dir": "up" }
+      ],
+      "source": "Yahoo Finance, CNBC, MarketWatch, AP",
+      "assets": {
+        "ko_preview": "/markets/assets/us_market_2026-12-29_ko_preview.png",
+        "en_preview": "/markets/assets/us_market_2026-12-29_en_preview.png",
+        "ko_docx": "/markets/assets/us_market_2026-12-29_ko.docx",
+        "en_docx": "/markets/assets/us_market_2026-12-29_en.docx",
+        "nasdaq_chart_ko": "/markets/assets/nasdaq_4charts_2026-12-29_ko.png",
+        "nasdaq_chart_en": "/markets/assets/nasdaq_4charts_2026-12-29_en.png"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "weekday_ko": "월",
+      "page": "/markets/2026-12-28.html",
+      "headline_ko": "수출통제·쿠바 긴장에 기술주 약세, 방어주·달러 강세",
+      "takeaway_ko": "대중 AI 반도체 수출 통제 우려와 쿠바 지정학적 긴장 속 기술주·나스닥 소폭 하락, 방어주·달러 강세 (장 막판 반도체주 낙폭 만회)",
+      "takeaway_en": "U.S. equities slipped modestly on China chip-export uncertainty and Cuba geopolitical risk; defensives and USD led while SOX reversed late to close higher.",
+      "indices": [
+        { "key": "nasdaq", "name_ko": "나스닥 종합", "name_en": "Nasdaq Composite", "close": "25,090.63", "change": "-0.38%", "dir": "down" },
+        { "key": "sp500", "name_ko": "S&P 500", "name_en": "S&P 500", "close": "7,418.97", "change": "-0.16%", "dir": "down" },
+        { "key": "dow", "name_ko": "다우존스 30", "name_en": "Dow Jones 30", "close": "50,481.92", "change": "-0.11%", "dir": "down" },
+        { "key": "sox", "name_ko": "필라델피아 반도체", "name_en": "PHLX Semi (SOX)", "close": "9,825.07", "change": "+0.84%", "dir": "up" },
+        { "key": "vix", "name_ko": "VIX", "name_en": "VIX", "close": "15.44", "change": "+4.18%", "dir": "up" }
+      ],
+      "source": "Yahoo Finance, CNBC, IBD",
+      "assets": {
+        "ko_preview": "/markets/assets/us_market_2026-12-28_ko_preview.png",
+        "en_preview": "/markets/assets/us_market_2026-12-28_en_preview.png",
+        "ko_docx": "/markets/assets/us_market_2026-12-28_ko.docx",
+        "en_docx": "/markets/assets/us_market_2026-12-28_en.docx",
+        "nasdaq_chart_ko": "/markets/assets/nasdaq_4charts_2026-12-28_ko.png",
+        "nasdaq_chart_en": "/markets/assets/nasdaq_4charts_2026-12-28_en.png"
+      }
+    }
+  ]
+}
