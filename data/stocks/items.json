@@ -6,9 +6,41 @@
   "base_url": "https://ohcoglobal.com",
   "archive_url": "/data/stocks/",
   "sort": "date desc (newest first)",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "note": "주식 시장 관련 분석 자료를 날짜순으로 등록한다. 원문 파일은 data/stocks/files/에 두고, 새 항목은 items[0]에 추가한다. 절차는 data/README.md 참고.",
   "items": [
+    {
+      "date": "2026-12-31",
+      "weekday_ko": "목",
+      "title": "미국 증시 연말 폐장 브리핑 — 이란 공습 보도에 유가·금리 급등, 3대 지수 4일 연속 하락",
+      "summary": "이란 공습 재개 검토 보도로 유가(+5.9%)·10년물 국채금리(5.21%, +15bp) 급등, 정제 구리 15% 관세에 구리·광산주 폭등 — 2026년 연간 S&P +6.14%·나스닥 +5.38%·다우 +3.03%",
+      "page": "/markets/2026-12-31.html",
+      "files": [
+        {
+          "label": "한글 워드 ↓",
+          "href": "/markets/assets/us_market_2026-12-31_ko.docx"
+        },
+        {
+          "label": "영문 워드 ↓",
+          "href": "/markets/assets/us_market_2026-12-31_en.docx"
+        },
+        {
+          "label": "미리보기",
+          "href": "/markets/assets/us_market_2026-12-31_ko_preview.png"
+        },
+        {
+          "label": "나스닥 4종 차트",
+          "href": "/markets/assets/nasdaq_4charts_2026-12-31_ko.png"
+        }
+      ],
+      "tags": [
+        "미국증시",
+        "연말폐장",
+        "유가급등",
+        "구리관세",
+        "국채금리"
+      ]
+    },
     {
       "date": "2026-12-30",
       "weekday_ko": "수",

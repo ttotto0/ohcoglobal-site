@@ -5,9 +5,33 @@
   "base_url": "https://ohcoglobal.com",
   "archive_url": "/markets/",
   "sort": "date desc (newest first)",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "note": "매일 08:30 KST 미국시장 마감 리포트 발송 후 새 날짜 항목을 reports[0]에 추가하고, markets/index.html의 마커(<!-- REPORT-CARD:START ... -->) 앞에 카드를, markets/YYYY-MM-DD.html을 새로 만들며, sitemap.xml에 URL을 추가한다. 절차는 markets/README.md 참고.",
   "reports": [
+    {
+      "date": "2026-12-31",
+      "weekday_ko": "목",
+      "page": "/markets/2026-12-31.html",
+      "headline_ko": "이란 공습 보도에 유가·금리 급등, 3대 지수 4일 연속 하락 마감",
+      "takeaway_ko": "이란 공습 재개 검토 보도로 유가(+5.9%)·10년물 국채금리(5.21%, +15bp)가 급등하며 3대 지수 4일 연속 하락 마감 — 2026년 연간 S&P +6.14%·나스닥 +5.38%·다우 +3.03%",
+      "takeaway_en": "Oil (+5.9%) and the 10Y yield (5.21%, +15 bps) surged on Iran strike reports, sending Wall Street to a 4th straight loss — S&P +6.14%, Nasdaq +5.38%, Dow +3.03% for 2026.",
+      "indices": [
+        { "key": "nasdaq", "name_ko": "나스닥 종합", "name_en": "Nasdaq Composite", "close": "24,493.17", "change": "-0.96%", "dir": "down" },
+        { "key": "sp500", "name_ko": "S&P 500", "name_en": "S&P 500", "close": "7,265.61", "change": "-0.90%", "dir": "down" },
+        { "key": "dow", "name_ko": "다우존스 30", "name_en": "Dow Jones 30", "close": "49,520.78", "change": "-0.88%", "dir": "down" },
+        { "key": "sox", "name_ko": "필라델피아 반도체", "name_en": "PHLX Semi (SOX)", "close": "9,339.92", "change": "-1.60%", "dir": "down" },
+        { "key": "vix", "name_ko": "VIX", "name_en": "VIX", "close": "17.69", "change": "+5.17%", "dir": "up" }
+      ],
+      "source": "CNBC, Reuters, AP, U.S. Treasury, Yahoo Finance",
+      "assets": {
+        "ko_preview": "/markets/assets/us_market_2026-12-31_ko_preview.png",
+        "en_preview": "/markets/assets/us_market_2026-12-31_en_preview.png",
+        "ko_docx": "/markets/assets/us_market_2026-12-31_ko.docx",
+        "en_docx": "/markets/assets/us_market_2026-12-31_en.docx",
+        "nasdaq_chart_ko": "/markets/assets/nasdaq_4charts_2026-12-31_ko.png",
+        "nasdaq_chart_en": "/markets/assets/nasdaq_4charts_2026-12-31_en.png"
+      }
+    },
     {
       "date": "2026-12-30",
       "weekday_ko": "수",
